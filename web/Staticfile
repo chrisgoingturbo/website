@@ -1,0 +1,2 @@
+# Next.js exports each route and a dedicated 404.html.
+index_fallback: false
