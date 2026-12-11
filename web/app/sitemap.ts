@@ -23,3 +23,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [...staticRoutes, ...postRoutes];
 }
+
+export const dynamic = "force-static";

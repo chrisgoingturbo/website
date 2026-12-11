@@ -8,61 +8,12 @@ import type { NextConfig } from "next";
 const here = path.dirname(fileURLToPath(import.meta.url));
 
 const nextConfig: NextConfig = {
+  output: "export",
+  images: { unoptimized: true },
   trailingSlash: true,
   allowedDevOrigins: ["127.0.0.1"],
   turbopack: {
     root: here,
-  },
-  // Markdown posts are read at runtime via fs.readdir; they aren't statically
-  // imported so Next won't trace them. Force-include the whole content/ tree
-  // so the deployment bundle ships with the posts.
-  outputFileTracingIncludes: {
-    "*": ["./content/**/*"],
-  },
-  async redirects() {
-    return [
-      // The case study page was removed; send old links to the product.
-      { source: "/work/trackmyprop", destination: "https://trackmyprop.app", permanent: false },
-      { source: "/work/trackmyprop/:path*", destination: "https://trackmyprop.app", permanent: false },
-      { source: "/trackmyprop", destination: "https://trackmyprop.app", permanent: true },
-      { source: "/trackmyprop/:path*", destination: "https://trackmyprop.app/:path*", permanent: true },
-      { source: "/proptracker", destination: "/trackmyprop", permanent: true },
-      { source: "/proptracker/:path*", destination: "/trackmyprop/:path*", permanent: true },
-
-      { source: "/about", destination: "/", permanent: true },
-      { source: "/about/page/:path*", destination: "/", permanent: true },
-      { source: "/about/contact", destination: "/", permanent: true },
-      { source: "/about/contact/:path*", destination: "/", permanent: true },
-      { source: "/about/portfolio", destination: "/", permanent: true },
-      { source: "/about/portfolio/:path*", destination: "/", permanent: true },
-      { source: "/about/about", destination: "/", permanent: true },
-      { source: "/about/resume", destination: "/resume", permanent: true },
-      { source: "/about/resume/:path*", destination: "/resume", permanent: true },
-      { source: "/portfolio", destination: "/", permanent: true },
-      { source: "/portfolio/:path*", destination: "/", permanent: true },
-
-      { source: "/tags", destination: "/posts", permanent: true },
-      { source: "/tags/:path*", destination: "/posts", permanent: true },
-      { source: "/categories", destination: "/posts", permanent: true },
-      { source: "/categories/:path*", destination: "/posts", permanent: true },
-      { source: "/series", destination: "/posts", permanent: true },
-      { source: "/series/:path*", destination: "/posts", permanent: true },
-      { source: "/topics", destination: "/posts", permanent: true },
-      { source: "/topics/:path*", destination: "/posts", permanent: true },
-      { source: "/authors", destination: "/", permanent: true },
-      { source: "/authors/:path*", destination: "/", permanent: true },
-
-      { source: "/page/:path*", destination: "/posts", permanent: true },
-      { source: "/2022", destination: "/posts", permanent: true },
-      { source: "/2022/:path*", destination: "/posts", permanent: true },
-      { source: "/2023", destination: "/posts", permanent: true },
-      { source: "/2023/:path*", destination: "/posts", permanent: true },
-      { source: "/2024", destination: "/posts", permanent: true },
-      { source: "/2024/:path*", destination: "/posts", permanent: true },
-
-      { source: "/index.xml", destination: "/", permanent: true },
-      { source: "/posts/index.xml", destination: "/posts", permanent: true },
-    ];
   },
 };
 

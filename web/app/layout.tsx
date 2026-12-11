@@ -30,7 +30,7 @@ const SITE_TITLE = "Christian Obanaka — Design Engineer";
 const SITE_DESCRIPTION =
   "Design engineer and futures trader building clear, polished products for trading and fintech.";
 const SOCIAL_IMAGE = {
-  url: "/og/design-engineer-2026/",
+  url: "/og/design-engineer-2026.png",
   width: 1200,
   height: 630,
   alt: "Christian Obanaka — Design engineer",
