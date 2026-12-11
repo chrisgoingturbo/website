@@ -7,3 +7,5 @@ export default function robots(): MetadataRoute.Robots {
     host: "https://godsbattle.net",
   };
 }
+
+export const dynamic = "force-static";
