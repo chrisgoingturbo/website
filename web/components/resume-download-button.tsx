@@ -44,7 +44,7 @@ export function ResumeDownloadButton() {
       aria-busy={status === "downloading"}
       data-status={status}
       onClick={handleDownload}
-      className="resume-download-button inline-flex min-h-9 min-w-[112px] shrink-0 items-center justify-center rounded-full border border-border bg-card px-3.5 py-2 text-[14px] font-medium text-foreground hover:border-foreground/20 hover:bg-foreground/[0.035]"
+      className="resume-download-button relative inline-flex min-h-9 min-w-[112px] shrink-0 items-center justify-center rounded-full border border-border bg-card px-3.5 py-2 text-[14px] font-medium text-foreground hover:border-foreground/20 hover:bg-foreground/[0.035] before:absolute before:-inset-1 before:content-['']"
     >
       <span aria-hidden className="resume-download-visual">
         <span
@@ -62,7 +62,11 @@ export function ResumeDownloadButton() {
             icon={Loading03Icon}
             size={16}
             strokeWidth={1.8}
-            className="animate-spin motion-reduce:animate-none"
+            className={
+              status === "downloading"
+                ? "animate-spin motion-reduce:animate-none"
+                : undefined
+            }
           />
           Downloading
         </span>

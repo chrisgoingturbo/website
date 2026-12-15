@@ -22,7 +22,7 @@ export default function NotFound() {
           >
             <HugeiconsIcon icon={ArrowLeft02Icon}
               aria-hidden
-              className="h-3.5 w-3.5 text-muted/70 transition-transform duration-200 ease-out group-hover:-translate-x-0.5"
+              className="h-3.5 w-3.5 text-muted/70 transition-transform duration-200 ease-out group-hover:-translate-x-0.5 motion-reduce:transition-none"
               strokeWidth={2}
             />
             home

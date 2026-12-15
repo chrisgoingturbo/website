@@ -68,6 +68,9 @@ export function GithubActivityGrid({
 }) {
   const [activeContribution, setActiveContribution] =
     useState<Contribution | null>(null);
+  // The summary only animates once the grid has been hovered, so it doesn't
+  // replay on first paint.
+  const [hasHovered, setHasHovered] = useState(false);
   const [scrollFades, setScrollFades] = useState({
     left: false,
     right: false,
@@ -162,7 +165,10 @@ export function GithubActivityGrid({
                   className={`size-2.5 rounded-[2px] ${levelClasses[contribution.level]}`}
                   onMouseEnter={
                     interactive
-                      ? () => setActiveContribution(contribution)
+                      ? () => {
+                          setHasHovered(true);
+                          setActiveContribution(contribution);
+                        }
                       : undefined
                   }
                 />
@@ -185,8 +191,14 @@ export function GithubActivityGrid({
 
       {summary ? (
         <div className="mt-2 text-[12px] text-muted">
-          <p aria-live="polite" className="min-h-[18px] tabular-nums">
-            <span key={summary} className="github-summary-change inline-block">
+          {/* No aria-live: the grid is aria-hidden and the text changes on
+              every mouse move. The key switches only between the yearly
+              total and a day readout, so day-to-day changes are instant. */}
+          <p className="min-h-[18px] tabular-nums">
+            <span
+              key={activeContribution ? "day" : "total"}
+              className={`inline-block${hasHovered ? " github-summary-change" : ""}`}
+            >
               {summary}
             </span>
           </p>

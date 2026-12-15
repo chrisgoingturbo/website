@@ -56,7 +56,6 @@ export function PortfolioAccordionItem({
 
   return (
     <section
-      aria-labelledby={headingId}
       data-open={isOpen}
       data-section={title.toLowerCase()}
       className="portfolio-accordion-section rounded-xl"
