@@ -43,7 +43,6 @@ export const metadata: Metadata = {
     template: "%s · christian obanaka",
   },
   description: SITE_DESCRIPTION,
-  alternates: { canonical: "/" },
   openGraph: {
     type: "profile",
     url: SITE_URL,

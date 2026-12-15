@@ -24,12 +24,30 @@ export async function generateMetadata(
   const { slug } = await props.params;
   const post = await getPost(slug);
   if (!post) return {};
+  // Page metadata replaces the layout's openGraph/twitter objects wholesale,
+  // so each post sets its own canonical, title, url and image.
+  const url = `/posts/${post.slug}/`;
+  const description = post.excerpt || undefined;
+  const images = post.hasFeaturedImage
+    ? [`/posts/${post.slug}/featured.webp`]
+    : ["/og/design-engineer-2026.png"];
   return {
     title: post.displayTitle,
-    description: post.excerpt || undefined,
-    openGraph: post.hasFeaturedImage
-      ? { images: [`/posts/${post.slug}/featured.webp`] }
-      : undefined,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      type: "article",
+      url,
+      title: post.displayTitle,
+      description,
+      images,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.displayTitle,
+      description,
+      images,
+    },
   };
 }
 
@@ -80,7 +98,7 @@ export default async function PostPage(props: PageProps<"/posts/[slug]">) {
                     width={1280}
                     height={720}
                     sizes="(min-width: 768px) 680px, 100vw"
-                    priority
+                    preload
                     className="aspect-[16/9] w-full object-cover"
                   />
                 </div>
@@ -105,7 +123,7 @@ export default async function PostPage(props: PageProps<"/posts/[slug]">) {
                   <p className="flex items-center gap-1.5 text-[12px] text-muted">
                     <HugeiconsIcon icon={ArrowLeft02Icon}
                       aria-hidden
-                      className="h-3 w-3 transition-transform duration-200 ease-out group-hover:-translate-x-0.5"
+                      className="h-3 w-3 transition-transform duration-200 ease-out group-hover:-translate-x-0.5 motion-reduce:transition-none"
                       strokeWidth={2}
                     />
                     newer
@@ -126,7 +144,7 @@ export default async function PostPage(props: PageProps<"/posts/[slug]">) {
                     older
                     <HugeiconsIcon icon={ArrowRight02Icon}
                       aria-hidden
-                      className="h-3 w-3 transition-transform duration-200 ease-out group-hover:translate-x-0.5"
+                      className="h-3 w-3 transition-transform duration-200 ease-out group-hover:translate-x-0.5 motion-reduce:transition-none"
                       strokeWidth={2}
                     />
                   </p>
@@ -143,7 +161,7 @@ export default async function PostPage(props: PageProps<"/posts/[slug]">) {
               >
                 <HugeiconsIcon icon={ArrowLeft02Icon}
                   aria-hidden
-                  className="h-3.5 w-3.5 transition-transform duration-200 ease-out group-hover:-translate-x-0.5"
+                  className="h-3.5 w-3.5 transition-transform duration-200 ease-out group-hover:-translate-x-0.5 motion-reduce:transition-none"
                   strokeWidth={2}
                 />
                 all writing
@@ -158,7 +176,7 @@ export default async function PostPage(props: PageProps<"/posts/[slug]">) {
             >
               <HugeiconsIcon icon={ArrowLeft02Icon}
                 aria-hidden
-                className="h-3.5 w-3.5 text-muted/70 transition-transform duration-200 ease-out group-hover:-translate-x-0.5"
+                className="h-3.5 w-3.5 text-muted/70 transition-transform duration-200 ease-out group-hover:-translate-x-0.5 motion-reduce:transition-none"
                 strokeWidth={2}
               />
               all writing
