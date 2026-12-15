@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Suspense } from "react";
 import Image from "next/image";
@@ -15,6 +16,7 @@ import {
 } from "@/components/portfolio-accordion";
 import { ResumeDownloadButton } from "@/components/resume-download-button";
 import { Signature } from "@/components/signature";
+import { getSignatureOutline } from "@/lib/signature-paths";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   ArrowRight01Icon,
@@ -22,6 +24,12 @@ import {
 } from "@hugeicons/core-free-icons";
 
 const SITE_URL = "https://godsbattle.net";
+
+// Canonical lives here, not in the layout: Next merges metadata shallowly,
+// so a layout canonical would mark every other page as a copy of "/".
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 const personJsonLd = {
   "@context": "https://schema.org",
@@ -129,9 +137,11 @@ const education = [
 ] as const;
 
 const footerLinkClass =
-  "inline-flex min-h-8 items-center underline decoration-border underline-offset-[3px] hover:text-foreground hover:decoration-foreground";
+  "relative inline-flex min-h-8 items-center underline decoration-border underline-offset-[3px] hover:text-foreground hover:decoration-foreground before:absolute before:-inset-x-2 before:-inset-y-1.5 before:content-['']";
 
-export default function Home() {
+export default async function Home() {
+  const signature = await getSignatureOutline("Christian", 11);
+
   return (
     <main id="main" className="mx-auto max-w-[680px] px-6 pb-24 pt-10 sm:pt-12">
       <script
@@ -218,6 +228,7 @@ export default function Home() {
                 <div className="relative z-10 flex items-center justify-between gap-3">
                   <h3 className="text-[15px] font-medium text-foreground">
                     trackmyprop
+                    <span className="sr-only"> (opens in a new tab)</span>
                   </h3>
                   <HugeiconsIcon icon={ArrowRight01Icon}
                     aria-hidden
@@ -260,6 +271,7 @@ export default function Home() {
                 <div className="relative z-10 flex items-center justify-between gap-3">
                   <h3 className="text-[15px] font-medium text-foreground">
                     godsbattle
+                    <span className="sr-only"> (opens in a new tab)</span>
                   </h3>
                   <HugeiconsIcon icon={ArrowRight01Icon}
                     aria-hidden
@@ -336,7 +348,7 @@ export default function Home() {
                     <h4 className="mt-0.5 text-[13px] text-muted">
                       {role.role}
                       {"subrole" in role ? (
-                        <span className="text-muted/80"> · {role.subrole}</span>
+                        <span className="text-muted"> · {role.subrole}</span>
                       ) : null}
                     </h4>
                     <p className="mt-1 text-[12px] text-muted tabular-nums sm:hidden">
@@ -400,6 +412,8 @@ export default function Home() {
 
       <footer className="mt-20 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-[13px] text-muted">
         <Signature
+          paths={signature.paths}
+          width={signature.width}
           text="Christian"
           fontSize={11}
           duration={1.1}
@@ -418,6 +432,7 @@ export default function Home() {
             className={footerLinkClass}
           >
             GitHub
+            <span className="sr-only"> (opens in a new tab)</span>
           </a>
           <a
             href="https://x.com/chrisgoingturbo"
@@ -426,6 +441,7 @@ export default function Home() {
             className={footerLinkClass}
           >
             X
+            <span className="sr-only"> (opens in a new tab)</span>
           </a>
           <a
             href="https://www.linkedin.com/in/christian-obanaka/"
@@ -434,6 +450,7 @@ export default function Home() {
             className={footerLinkClass}
           >
             LinkedIn
+            <span className="sr-only"> (opens in a new tab)</span>
           </a>
           <a
             href="mailto:christian@godsbattle.net"

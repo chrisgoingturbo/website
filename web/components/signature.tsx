@@ -1,16 +1,18 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
+import { useId } from "react";
 import {
   domAnimation,
   LazyMotion,
   m,
   useReducedMotion,
 } from "motion/react";
-import opentype from "opentype.js";
 import { cn } from "@/lib/utils";
 
 interface SignatureProps {
+  /** Glyph outlines, built on the server by getSignatureOutline(). */
+  paths: string[];
+  width: number;
   text?: string;
   color?: string;
   fontSize?: number;
@@ -19,10 +21,11 @@ interface SignatureProps {
   className?: string;
   inView?: boolean;
   once?: boolean;
-  fontUrl?: string;
 }
 
 export function Signature({
+  paths,
+  width,
   text = "Signature",
   color = "currentColor",
   fontSize = 32,
@@ -31,48 +34,10 @@ export function Signature({
   className,
   inView = false,
   once = true,
-  fontUrl = "/LastoriaBoldRegular.otf",
 }: SignatureProps) {
-  const [paths, setPaths] = useState<string[]>([]);
-  const [width, setWidth] = useState(300);
   const prefersReducedMotion = useReducedMotion();
   const height = fontSize * 3;
-  const horizontalPadding = fontSize * 0.1;
-  const baseline = fontSize * 1.5;
   const maskId = `signature-reveal-${useId().replaceAll(":", "")}`;
-
-  useEffect(() => {
-    let cancelled = false;
-
-    async function loadSignature() {
-      try {
-        const font = await opentype.load(fontUrl);
-        let x = horizontalPadding;
-        const nextPaths: string[] = [];
-
-        for (const character of text) {
-          const glyph = font.charToGlyph(character);
-          nextPaths.push(glyph.getPath(x, baseline, fontSize).toPathData(3));
-
-          const advanceWidth = glyph.advanceWidth ?? font.unitsPerEm;
-          x += advanceWidth * (fontSize / font.unitsPerEm);
-        }
-
-        if (!cancelled) {
-          setPaths(nextPaths);
-          setWidth(x + horizontalPadding);
-        }
-      } catch (error) {
-        console.error("Signature font could not be loaded:", error);
-      }
-    }
-
-    void loadSignature();
-
-    return () => {
-      cancelled = true;
-    };
-  }, [baseline, fontSize, fontUrl, horizontalPadding, text]);
 
   const variants = {
     hidden: { opacity: 0, pathLength: 0 },
@@ -82,7 +47,6 @@ export function Signature({
   return (
     <LazyMotion features={domAnimation} strict>
       <m.svg
-        key={paths.length}
         width={width}
         height={height}
         viewBox={`0 0 ${width} ${height}`}
