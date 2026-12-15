@@ -5,10 +5,26 @@ import { ViewTransition } from "react";
 import { SiteHeader } from "@/components/site-header";
 import { getAllPostMeta, type PostMeta } from "@/lib/posts";
 
+const ARCHIVE_DESCRIPTION =
+  "Earlier PC-optimization tutorials and technical notes from the godsbattle archive.";
+
 export const metadata: Metadata = {
   title: "writing archive",
-  description:
-    "Earlier PC-optimization tutorials and technical notes from the godsbattle archive.",
+  description: ARCHIVE_DESCRIPTION,
+  alternates: { canonical: "/posts/" },
+  openGraph: {
+    type: "website",
+    url: "/posts/",
+    title: "writing archive",
+    description: ARCHIVE_DESCRIPTION,
+    images: ["/og/design-engineer-2026.png"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "writing archive",
+    description: ARCHIVE_DESCRIPTION,
+    images: ["/og/design-engineer-2026.png"],
+  },
 };
 
 function formatShortDate(iso: string): string {
@@ -72,15 +88,15 @@ function PostThumb({ post, eager }: { post: PostMeta; eager: boolean }) {
                 alt=""
                 fill
                 sizes="(min-width: 1024px) 330px, (min-width: 640px) 50vw, 100vw"
-                className="object-cover transition-transform duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+                className="object-cover transition-transform duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                 loading={eager ? "eager" : "lazy"}
-                priority={eager}
               />
             ) : null}
           {isVideo ? (
             <span
+              role="img"
               aria-label="video"
-              className="pointer-events-none absolute bottom-2.5 right-2.5 grid h-7 w-7 place-items-center rounded-full bg-black/55 text-white backdrop-blur-md transition-transform duration-300 group-hover:scale-110"
+              className="pointer-events-none absolute bottom-2.5 right-2.5 grid h-7 w-7 place-items-center rounded-full bg-black/55 text-white backdrop-blur-md transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
             >
               <svg
                 viewBox="0 0 24 24"

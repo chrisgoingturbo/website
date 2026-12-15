@@ -77,6 +77,7 @@ export async function GithubActivity() {
           className="font-medium text-foreground underline decoration-border underline-offset-[3px] hover:decoration-foreground"
         >
           GitHub
+          <span className="sr-only"> (opens in a new tab)</span>
         </a>
         .
       </p>

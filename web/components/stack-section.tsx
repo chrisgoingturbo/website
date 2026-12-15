@@ -222,7 +222,7 @@ export function StackSection() {
           type="button"
           aria-describedby="stack-private-note"
           aria-label="About this stack list"
-          className="stack-note-trigger relative inline-flex size-7 items-center justify-center rounded-full border border-border bg-card text-muted outline-none hover:border-foreground/20 hover:text-foreground focus-visible:text-foreground"
+          className="stack-note-trigger relative inline-flex size-7 items-center justify-center rounded-full border border-border bg-card text-muted hover:border-foreground/20 hover:text-foreground focus-visible:text-foreground before:absolute before:-inset-2 before:content-['']"
         >
           <HugeiconsIcon icon={InformationCircleIcon} aria-hidden className="size-3.5" strokeWidth={1.8} />
           <span

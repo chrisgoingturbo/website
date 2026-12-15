@@ -255,7 +255,7 @@ export default function ResumePage() {
                   <p className="mt-0.5 text-[14px] text-muted">
                     {item.qualification}
                   </p>
-                  <p className="mt-0.5 text-[13px] text-muted/80">
+                  <p className="mt-0.5 text-[13px] text-muted">
                     {item.location}
                   </p>
                 </div>
@@ -358,10 +358,11 @@ function ExtLink({ href, children }: { href: string; children: ReactNode }) {
       className="group inline-flex items-baseline gap-1 text-foreground underline underline-offset-[3px] decoration-border hover:decoration-foreground"
     >
       {children}
+      {!isMail ? <span className="sr-only"> (opens in a new tab)</span> : null}
       {!isMail ? (
         <HugeiconsIcon icon={ArrowUpRight01Icon}
           aria-hidden
-          className="h-3 w-3 self-center text-muted transition-transform duration-200 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground"
+          className="h-3 w-3 self-center text-muted transition-transform duration-200 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground motion-reduce:transition-none"
           strokeWidth={2}
         />
       ) : null}

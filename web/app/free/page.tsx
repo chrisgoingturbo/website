@@ -3,10 +3,26 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { SiteHeader } from "@/components/site-header";
 
+const FREE_DESCRIPTION =
+  "chart colors, notion templates, and other small things i've made.";
+
 export const metadata: Metadata = {
   title: "free",
-  description:
-    "chart colors, notion templates, and other small things i've made.",
+  description: FREE_DESCRIPTION,
+  alternates: { canonical: "/free/" },
+  openGraph: {
+    type: "website",
+    url: "/free/",
+    title: "free",
+    description: FREE_DESCRIPTION,
+    images: ["/og/design-engineer-2026.png"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "free",
+    description: FREE_DESCRIPTION,
+    images: ["/og/design-engineer-2026.png"],
+  },
 };
 
 type Product = {
